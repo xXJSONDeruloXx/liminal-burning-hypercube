@@ -50,13 +50,13 @@ theorem avg_strict {p f : κ → ℝ} {c : ℝ} (hp : ∀ j, 0 ≤ p j) (hp1 : m
 The family v can list all vertices remaining beyond the proposed deadline. -/
 theorem cover {h : ℝ} (w x y : ι → ℝ) (v : κ → ι → ℝ)
     (hw : ∀ i, 0 ≤ w i) (hw1 : mass w = 1)
-    (hx : ∀ i, x i ∈ Icc 0 1) (hy : ∀ i, y i ∈ Icc 0 1)
-    (ex : avg w (fun i => cost (x i)) ≤ 1-h)
+    (hx : ∀ i, |x i| ≤ 1) (hy : ∀ i, y i ∈ Icc 0 1)
+    (ex : avg w (fun i => cost |x i|) ≤ 1-h)
     (ey : avg w (fun i => cost (y i)) ≤ 1-h)
     (hv : ∀ j i, |v j i| ≤ 1) (far : ∀ j, F h < dist w x (v j)) :
     ∃ c : ι → ℝ, (∀ i, |c i| ≤ 1) ∧
-      ∀ j, dist w c (v j) + (1+avg w (fun i => x i*y i))/2 ≤ F h := by
-  let τ := (1+avg w (fun i => x i*y i))/2
+      ∀ j, dist w c (v j) + (1+avg w (fun i => |x i| * y i))/2 ≤ F h := by
+  let τ := (1+avg w (fun i => |x i| * y i))/2
   let box : Set (ι → ℝ) := Icc (fun _ => -1) (fun _ => 1)
   let rows := fun (c : ι → ℝ) (j : κ) => dist w c (v j)
   have cb : Convex ℝ box := convex_Icc _ _
@@ -88,14 +88,16 @@ theorem cover {h : ℝ} (w x y : ι → ℝ) (v : κ → ι → ℝ)
       exact H
     have hz (i : ι) : |u i| ∈ Icc (0:ℝ) 1 :=
       ⟨abs_nonneg _,avg_bounds hp hp1 (fun j => hv j i)⟩
-    have hh := twoBlock h w x y (fun i => |u i|) hw hw1 hx hy hz ex ey
-    have he : -avg w (fun i => x i*u i) ≤ avg w (fun i => x i*|u i|) := by
+    have hh := twoBlock h w (fun i => |x i|) y (fun i => |u i|) hw hw1
+      (fun i => ⟨abs_nonneg _,hx i⟩) hy hz ex ey
+    have he : -avg w (fun i => x i*u i) ≤ avg w (fun i => |x i| * |u i|) := by
       unfold avg
       rw [← Finset.sum_neg_distrib]
       apply Finset.sum_le_sum
       intro i _
-      rw [← mul_neg, ← mul_neg]
-      exact mul_le_mul_of_nonneg_left (mul_le_mul_of_nonneg_left (neg_le_abs _) (hx i).1) (hw i)
+      rw [← mul_neg]
+      simp only [← abs_mul]
+      exact mul_le_mul_of_nonneg_left (neg_le_abs _) (hw i)
     unfold dist at hd
     have hb := (min_le_iff.mp hh).resolve_left (by linarith)
     let c := fun i => if u i < 0 then (-1:ℝ) else 1

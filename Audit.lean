@@ -11,3 +11,7 @@ import Liminal
 #print axioms Liminal.Block.deadline_one
 #print axioms Liminal.Game.cube_finish
 #print axioms Liminal.Game.cube_delay
+#print axioms Liminal.Game.menu_entropy
+#print axioms Liminal.Game.sample
+#print axioms Liminal.Game.opening
+#print axioms Liminal.Game.cube_upper
