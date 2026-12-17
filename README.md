@@ -1,6 +1,6 @@
 # Persistent liminal burning on the hypercube
 
-[Read the paper](hypercube.pdf) · [LaTeX source](hypercube.tex) · [Python verifier](verify.py) · [Expected output](verification.txt)
+[Lean proof](Liminal/Main.lean) · [Proof guide](FORMALIZATION.md) · [Read the paper](hypercube.pdf) · [LaTeX source](hypercube.tex) · [Python verifier](verify.py) · [Expected output](verification.txt)
 
 **Research draft · 16 December 2026 · Open for independent review**
 
@@ -8,7 +8,17 @@ How long can one player delay the spread of fire on a hypercube if the other pla
 
 The board consists of all binary strings of length $n$. Each round, fire spreads one bit flip from every burning vertex. The delaying player reveals $k$ fresh, unburned vertices, or all that remain if fewer are available. The other player ignites one revealed, unburned vertex. **Earlier reveals stay eligible** until they burn.
 
-## Proposed result
+## Machine-checked result
+
+Lean proves the leading term in Theorem 3 for the persistent game above. For every $\varepsilon>0$ there is one dimension threshold that works for **all** $1\le k\le 2^n$. Beyond that threshold,
+
+$
+\left|\frac{B(n,k)}{n} - F\left(\frac{\log_2 k}{n}\right)\right| < \varepsilon.
+$
+
+The [uniform theorem](Liminal/Main.lean) also gives a [limit theorem](Liminal/Limit.lean) when the exponential growth rate of the capacity converges. The [proof guide](FORMALIZATION.md) explains how the game is encoded and where the proof differs from the paper. The stronger error rates, exact finite theorem and numerical values in the PDF remain outside the formal proof.
+
+## Stronger estimates in the draft
 
 [Bonato, Marbach, Marcoux and Mishura](https://doi.org/10.1016/j.disc.2026.115198) asked for tighter bounds in Section 6 of *Between burning and cooling: liminal burning on graphs*. Theorem 3 of this draft proposes a uniform asymptotic formula for the duration $B(n,k)$ under optimal play. With $h=(\log_2 k)/n$ it gives
 
@@ -35,7 +45,18 @@ Open an [issue](https://github.com/xXJSONDeruloXx/liminal-burning-hypercube/issu
 
 Pages 1–3 give a separate exact construction for $n \ge 7$ and $2 \le k \le n+1$. Earlier work includes [a fixed-capacity proof](https://the-omega-institute.github.io/trureturing-mdbook/Blueprint/D5/S3/Combinatorics/Graph/Hypercube/LiminalBurningFixedCapacity.html), [a stronger threshold reported for large dimensions](https://github.com/FlareZ123/sniper/tree/main/problems/liminal-hypercube-conjecture), and [a bound covering all eight examples with three or four reveals in dimensions 7–10](https://github.com/budnitzjacob-design/portfolio/commit/c034660e3f5a70d19aeb22e8920d1ca5efe32d5f). No priority claim is made for those cases.
 
-## Reproduce the checks
+## Reproduce the Lean proof
+
+With Elan and Python 3 installed, run the following from the repository root. The first command retrieves precompiled mathlib dependencies.
+
+```sh
+lake exe cache get
+python3 check_lean.py
+```
+
+The project pins Lean and mathlib to v4.24.0. The script builds the proof and checks the axiom reports in [Audit.lean](Audit.lean). The same proof can be checked directly with `lake build` followed by `lake env lean Audit.lean`.
+
+## Reproduce the separate computational checks
 
 Run from the repository root with Python 3.10 or later. Only the standard library is needed.
 
@@ -51,7 +72,7 @@ For a quick check of the four numerical intervals and the independent root brack
 python3 -c "import verify as v; [v.check_enclosure(*w) for w in v.WITNESSES]; v.check_constant()"
 ```
 
-The numerical certificates bound the optimization using rational arithmetic. Establishing that this optimization gives the limiting duration requires the mathematical proof in the draft. No proof assistant has verified that argument.
+The numerical certificates bound the optimization using rational arithmetic. Lean separately relates the five-variable optimization to the game. Checking the numerical enclosures still requires the Python verifier.
 
 ## Build the paper
 
@@ -64,4 +85,4 @@ pdflatex -halt-on-error hypercube.tex
 
 ## Origin and review status
 
-OpenAI Codex selected the problem in response to a human request, developed the proposed proofs, wrote the manuscript and verifier, and ran the computational checks. The draft has not undergone independent human review or journal peer review. Correctness and priority remain open to scrutiny.
+OpenAI Codex selected the problem in response to a human request, developed the proposed proofs, wrote the manuscript, verifier and Lean formalization, and ran the checks. The draft has not undergone independent human review or journal peer review. Correctness and priority remain open to scrutiny.

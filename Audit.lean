@@ -20,3 +20,9 @@ import Liminal
 #print axioms Liminal.Game.volume_lower
 #print axioms Liminal.Game.profile_lower
 #print axioms Liminal.Game.block_lower
+#print axioms Liminal.Game.duration_spec
+#print axioms Liminal.Game.lower_eventually
+#print axioms Liminal.Game.upper_eventually
+#print axioms Liminal.Game.uniform_asymptotic
+#print axioms Liminal.modulus
+#print axioms Liminal.Game.limit_of_rate
