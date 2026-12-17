@@ -65,7 +65,13 @@ private theorem survives (cert : Supply d k N C T) (ht : t ≤ N)
     (fun p hp => hc p.1 (lt_of_lt_of_le (hist p hp).1 ht) p.2 (hist p hp).2)
   exact (not_le.mpr hb) ((card_le_card hsub).trans (he.trans (Nat.mul_le_mul_right b (hs.trans ht))))
 
-private theorem delay_aux (cert : Supply d k N C T) (fuel : ℕ) (ht : t + fuel = N)
+theorem delay_aux (C : ℕ → Finset V)
+    (menus : ∀ {t : ℕ} {S : History V} {R : Finset V}, t < N → S.card ≤ t →
+      R.card ≤ t*k → (∀ p ∈ S, p.1 < t ∧ allowed C p.1 p.2) →
+      ∃ M, legal d k S R t M ∧ M ⊆ C t)
+    (terminal : ∀ {t : ℕ} {S : History V}, t ≤ N → S.card ≤ t →
+      (∀ p ∈ S, p.1 < t ∧ allowed C p.1 p.2) → ¬ ∀ x, reached d S (N-1) x)
+    (fuel : ℕ) (ht : t + fuel = N)
     (hs : S.card ≤ t) (hr : R.card ≤ t*k)
     (hist : ∀ p ∈ S, p.1 < t ∧ allowed C p.1 p.2)
     (old : ∀ x ∈ R, allowed C t x) : ¬ win d k fuel t S R := by
@@ -73,13 +79,13 @@ private theorem delay_aux (cert : Supply d k N C T) (fuel : ℕ) (ht : t + fuel 
   | zero =>
     simp only [Nat.add_zero] at ht
     rw [win,ht]
-    exact survives cert (by omega) hs hist
+    exact terminal (by omega) hs hist
   | succ fuel ih =>
     rw [win]
     rintro (done|go)
-    · exact survives cert (by omega) hs hist
+    · exact terminal (by omega) hs hist
         (fun x => reached_mono d (Finset.Subset.refl _) (by omega) (done x))
-    obtain ⟨M,hm,hc⟩ := choose_menu cert (by omega) hs hr hist
+    obtain ⟨M,hm,hc⟩ := menus (by omega) hs hr hist
     obtain ⟨x,hx,_,hw⟩ := go M hm
     have hAll : ∀ y ∈ R ∪ M, allowed C t y := by
       intro y hy
@@ -97,7 +103,8 @@ private theorem delay_aux (cert : Supply d k N C T) (fuel : ℕ) (ht : t + fuel 
       exact ⟨j,by omega,h⟩
 
 theorem delay (cert : Supply d k N C T) : ¬ win d k N 0 ∅ ∅ := by
-  apply delay_aux cert N (by omega) <;> simp
+  apply delay_aux (N := N) (d := d) (k := k) C (fun ht hs hr hi => choose_menu cert ht hs hr hi)
+    (fun ht hs hi => survives cert ht hs hi) N (by omega) <;> simp
 
 theorem cube_delay {n : ℕ} {U : ℕ → Finset (Cube n)} {A : Finset (Cube n)}
     (cert : Supply hamming k N U A) : ¬ finishes n k N := delay cert

@@ -15,3 +15,8 @@ import Liminal
 #print axioms Liminal.Game.sample
 #print axioms Liminal.Game.opening
 #print axioms Liminal.Game.cube_upper
+#print axioms Liminal.Game.bad_weight
+#print axioms Liminal.Game.many_good
+#print axioms Liminal.Game.volume_lower
+#print axioms Liminal.Game.profile_lower
+#print axioms Liminal.Game.block_lower
