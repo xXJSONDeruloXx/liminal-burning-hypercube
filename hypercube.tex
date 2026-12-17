@@ -1,0 +1,411 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[margin=1.0in,top=0.98in,bottom=0.95in,headheight=15pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,booktabs,microtype,fancyhdr,xcolor}
+\definecolor{ink}{HTML}{183655}
+\definecolor{sea}{HTML}{006C68}
+\usepackage[colorlinks=true,linkcolor=sea,urlcolor=sea,citecolor=sea,pdftitle={Persistent liminal burning on the hypercube}]{hyperref}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\sffamily\color{ink} COMBINATORICS \enspace / \enspace HYPERCUBE BURNING}
+\fancyhead[R]{\small\sffamily\color{ink}Research draft \enspace 16 December 2026}
+\fancyfoot[L]{\small\color{ink}Persistent liminal burning on the hypercube}
+\fancyfoot[R]{\small\color{ink}\thepage}
+\renewcommand{\headrulewidth}{0.35pt}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\E}{\mathbb{E}}
+\newcommand{\av}[1]{\langle #1\rangle}
+\newcommand{\B}{B(n,k)}
+\newcommand{\F}{F(h)}
+\newcommand{\HH}{\mathcal H}
+\newcommand{\N}{[n]}
+\newcommand{\sect}[1]{\section[#1]{\color{ink}#1}}
+\newcommand{\lead}[1]{\par\medskip\noindent\textbf{\color{ink}#1}\enspace}
+\setlength{\parindent}{1.2em}
+\setlength{\parskip}{2pt}
+\setlength{\emergencystretch}{1.5em}
+\raggedbottom
+\begin{document}
+\noindent{\color{ink}\LARGE\bfseries Persistent liminal burning on the hypercube\par}
+\vspace{5pt}
+\noindent{\large\color{sea}Exact times for linear capacities and a uniform asymptotic formula\par}
+\vspace{12pt}
+\noindent\textbf{Abstract.}
+In a burning game on the binary cube, one player reveals $k$ new vertices per round while the other ignites one revealed vertex. We determine the leading term of the optimal duration for every exponential growth rate of $k$. A five-variable formula gives a uniform additive error of $O(n^{3/5})$. In particular, when $\log_2 k\sim n/2$ the duration is $(0.860540592829919\ldots+o(1))n$. The upper bound uses the coordinate means of the opening reveal. For the lower bound we vary these means on two blocks of coordinates. We also give an elementary construction proving exact duration $n-1$ whenever $n\ge7$ and $2\le k\le n+1$.
+
+\sect{The game and the questions}
+The vertices of $Q_n$ are subsets of $\N=\{1,\ldots,n\}$. Two vertices are neighbors if they differ in one coordinate. All vertices start unburned and unrevealed. Each round begins with one simultaneous spread of fire to neighbors of burned vertices. The Saboteur reveals $k$ previously unrevealed, unburned vertices, or all such vertices if fewer remain. The Arsonist ignites one revealed, unburned vertex if possible. Fire and revelations persist. The Saboteur maximizes and the Arsonist minimizes the round of completion, denoted by $\B$.
+
+We use \emph{persistent eligibility}, so an earlier reveal is still available if unburned. This convention is used in Theorems 10 and 11 of \cite{B}, is consistent with the description in \cite{A}, and is explicit in \cite{O}. The wording of the initial definition in \cite{B} also suggests a current-round interpretation. Our claims concern only the persistent game. In particular a source $S_i$ ignited in round $i$ has reached precisely its Hamming ball of radius $t-i$ by the spread in round $t>i$. A later source $S_j$ must satisfy $d(S_i,S_j)>j-i$.
+
+\begin{theorem}\label{exact}
+For every $n\ge7$ and every $2\le k\le n+1$, $\B=n-1$.
+\end{theorem}
+Bonato, Marbach, Marcoux and Mishura \cite{B} establish equality for $k=2$ when $n\ge7$ and for $k=3,4$ when $n\ge11$. They ask about smaller dimensions after Corollary 7 and tighter bounds in Section 6. Subsequent online proofs \cite{O,F,J} cover fixed capacities for sufficiently large $n$. In particular, the condition $n\ge\max(7,2k-1)$ in \cite{J} includes all eight smaller cases with $k=3,4$ and $7\le n\le10$.
+
+Our elementary construction reaches $k=n+1$ starting at $n=7$. For $n\ge35$, the repository \cite{F} reports a stronger exact threshold of $1+n+\binom n2$. The numerical examples below illustrate the range in small dimensions.
+
+\begin{center}
+\begin{tabular}{lrrrr}
+\toprule
+Dimension $n$ & 7 & 8 & 9 & 10\\\midrule
+Capacity $k=n+1$ & 8 & 9 & 10 & 11\\
+Exact duration $B(n,n+1)$ & 6 & 7 & 8 & 9\\\bottomrule
+\end{tabular}
+\end{center}
+\noindent Sections 3--7 address growing capacities, including exponential ones. The two arguments are independent.
+
+\newpage
+\sect{An exact strategy for linear capacities}
+\begin{lemma}\label{ant}
+If $m\ge6$, there is an antichain of subsets of $[m]$ with $m+2$ sets of each size $3,\ldots,m-3$.
+\end{lemma}
+\begin{proof}
+Write $\ell=\lfloor m/2\rfloor$. First construct levels $3$ through $\ell$, each containing only sets that include $1$. At each level choose any $m+2$ qualifying sets. The following rules specify the choices.
+\begin{itemize}\setlength{\itemsep}{2pt}
+\item If $\ell=3$, use triples containing $1$. There are $\binom{m-1}2\ge m+2$.
+\item If $\ell\ge4$, require triples to include at least one of $2,3$ as well. There are $2m-5\ge m+2$.
+\item For $4\le r<\ell$, an $r$-set must omit $2,\ldots,r-1$ and contain $r$ along with $1$. The count is $\binom{m-r}{r-2}$. With $s=m-r\ge r+2\ge6$, this is at least $\binom{s}2\ge 2s\ge m+2$.
+\item For $r=\ell\ge4$, omit $2,\ldots,r-1$ and keep $1$. The count is $\binom{m-r+1}{r-1}$. If $m=2r$ it is $\binom{r+1}2\ge 2r+2$. If $m=2r+1$ it is $\binom{r+2}3\ge 2r+3$.
+\end{itemize}
+Every set in a smaller level has a coordinate absent from every larger level just constructed. For $r>\ell$ through $m-3$, take complements of the chosen $(m-r)$-sets. Complementation preserves incomparability, and these larger sets all omit $1$.
+\end{proof}
+\lead{Lower bound in Theorem~\ref{exact}.}
+Reveal $\varnothing$ and $k-1$ singletons. Translate by symmetric difference with the first ignition so it becomes $\varnothing$. At round two, at most $k-2$ earlier pairs remain available, and everything of weight at most one has burned. Reveal $k$ fresh pairs, possible since $\binom n2\ge 2k-2$. Whichever eligible pair is ignited, choose one of its coordinates $v$.
+
+Apply Lemma~\ref{ant} to the $m=n-1$ coordinates other than $v$. In each round $i=3,\ldots,n-4$, reveal $k$ members of level $i$. The second source contains $v$, so it cannot be a subset of any of these sets. Earlier levels also cannot be subsets. For a smaller $j$-set and a larger $i$-set this gives distance at least $i-j+2$. By the spread in round $i$, the first fire has burned precisely the weights through $i-1$, including all earlier reveals. Thus every menu is legal and the source has weight $i$.
+
+In round $n-3$ reveal any $k$ sets of size $n-2$. These are fresh since all previous fires now reach at most weight $n-3$. Let $W$ be the chosen set and pick $w\in W$. At the spread in round $n-2$, the fires before $W$ reach at most weight $n-2$. Both $\N$ and $\N\setminus\{w\}$ survive, at distances two and three from $W$, respectively. One ignition cannot finish the game. \hfill$\square$
+
+\lead{Example on the seven-cube.}
+Write $23$ for $\{2,3\}$ and likewise for larger sets. The following branch illustrates the construction at $k=4$. The coordinates have already been translated so the first ignition is $\varnothing$.
+\begin{center}
+\begin{tabular}{clll}
+\toprule
+Round & Newly revealed & Ignition & Effect on the strategy\\\midrule
+1 & $\varnothing,1,2,3$ & $\varnothing$ & The three singletons burn next.\\
+2 & $12,13,14,15$ & $13$ & Omit coordinate $1$ in round three.\\
+3 & $234,235,236,237$ & $235$ & All earlier reveals now burn.\\
+4 & $12345,12346,12347,12356$ & $12345$ & Choose $w=1$.\\
+5 & Any legal reveal & Any & $1234567,234567$ survive the spread.\\
+\bottomrule
+\end{tabular}
+\end{center}
+\noindent Both survivors are still present before the fifth ignition. Even the best choice leaves one for round six.
+
+\newpage
+\lead{Upper bound in Theorem~\ref{exact}.}
+We give a direct proof of the known upper bound \cite{B,O}. The Arsonist may play arbitrarily through round $n-3$. If play continues, translate the first source to $\varnothing$ and denote sources two through four by $A_2,A_3,A_4$. These exist since $n\ge7$. They have $|A_i|\ge i$. Ignore all later sources for the moment.
+
+Write $\overline H=\N\setminus H$. Immediately after propagation in round $n-1$, the first fire alone restricts the possible survivors to $\overline\varnothing$ and the $\overline{\{x\}}$. Against the first four fires use
+\[
+ d(A_i,\overline H)=n-|H|-|A_i|+2|H\cap A_i|.
+\]
+If any $|A_i|\ge i+2$ there are no survivors. Otherwise write $|A_i|=i+e_i$, $e_i\in\{0,1\}$. The full set survives these four fires precisely when all $e_i=0$. The other survivors are exactly $\overline{\{x\}}$ with $x\in I=A_2\cap A_3\cap A_4$. We have $|I|\le2$ since a three-element $A_2$ cannot be contained in $A_3$. If all $e_i=0$, then $|I|\le1$ by the same distance constraint. Hence at most two candidates remain.
+
+Suppose there are two. Call a vertex \emph{bad} if it survives the first four fires through propagation in round $n-2$ and is farther than one step from both candidates. We show that at most one is bad. Write it as $\overline H$. Then $|H|\le2$. If $|H|=2$, it must meet each $A_i$. If $|H|=1$, it must meet each $A_i$ with $e_i=1$. Both facts follow by substituting in the distance formula.
+
+\lead{Case 1. The full set is a candidate.}
+All $e_i=0$ and $I=\{x\}$. Badness requires $|H|=2$ and $x\notin H$. Write $A_2=\{x,y\}$. Both $A_3$ and $A_4$ omit $y$, since containing $A_2$ violates the source distance condition. Thus $H=\{y,z\}$ with $z\in (A_3\cap A_4)\setminus\{x\}$. Two such $z$ would give $A_3\subseteq A_4$, impossible.
+
+\lead{Case 2. The two candidates miss $x$ and $y$, respectively.}
+Now $I=\{x,y\}$, $H$ is nonempty and $H\cap I=\varnothing$. If $A_2=I$, both $A_3$ and $A_4$ must have $e_i=1$ by their distances from $A_2$. A pair $H$ cannot meet $A_2$. A singleton must lie in $(A_3\cap A_4)\setminus I$, which has size at most one since $A_3$ cannot be contained in $A_4$.
+
+Otherwise $A_2=I\cup\{z\}$. Both $A_3,A_4$ omit $z$ by their distances from $A_2$. A bad singleton can only be $\{z\}$, and requires $e_3=e_4=0$. A bad pair has the form $\{z,u\}$ with $u\in (A_3\cap A_4)\setminus I$. Two choices of $u$ would force $A_3\subseteq A_4$ with sizes four and five. If the singleton is bad, even one such $u$ would force containment with sizes three and four. This proves the claim.
+
+In round $n-2$ either there is at most one unburned vertex, or at least two are eligible because $k\ge2$. In the latter situation choose a nonbad vertex when there are two candidates. At most one vertex survives propagation in round $n-1$, and if present it is eligible after the reveal. This proves the upper bound. \hfill$\square$
+
+\lead{Independent finite checks.}
+For $7\le n\le10$ and every $2\le k\le n+1$, the program traverses all replies to one implementation of the lower strategy through round $n-3$. It propagates fire by flipping each bit of each burned vertex in parallel. For the upper bound it enumerates legal early sources of the relevant weights up to symmetries of the first three choices and directly counts bad vertices by distances.
+\begin{center}
+\begin{tabular}{lrrrr}
+\toprule
+Dimension & 7 & 8 & 9 & 10\\\midrule
+Lower strategy, all tested $k$ & 14,063 & 199,700 & 3,345,000 & 64,649,045\\
+Upper bound, early histories tested & 466 & 1,170 & 2,479 & 4,701\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\noindent The branch count is $(k+2(k-1)^2)k^{n-5}$. The opening center yields $k$ second choices. Each of the $k-1$ leaves yields $2k-2$, including the old pairs. Every round from three through $n-3$ then has exactly $k$ options.
+
+\newpage
+\sect{A formula for arbitrary capacities}
+Identify a vertex with a sign vector in $\{-1,1\}^n$. Write $H_2(s)=-s\log_2 s-(1-s)\log_2(1-s)$. A sign with mean $x$ has entropy $1-g(x)$ in bits, where
+\[
+ g(x)=\frac{(1+x)\log_2(1+x)+(1-x)\log_2(1-x)}2
+ \qquad(-1\le x\le1)
+\]
+and $0\log_2 0=0$. Write $\av{u}=n^{-1}\sum_i u_i$ and use coordinatewise products. For vectors with entries in $[-1,1]$ set
+\[
+ D(u,v)=\tfrac12(1-\av{uv}),\qquad \HH(u)=1-\av{g(u)}.
+\]
+For independent random vertices with respective means $u,v$, $D(u,v)$ is their expected distance divided by $n$. In particular this applies to two deterministic vertices.
+
+For $0\le h\le1$, put $e=1-h$. Define $F(h)$ by the following compact optimization over $p,a,b,c,d\in[0,1]$:
+\begin{align}
+ 2F(h)-1&=\max\ \min\{pa,\;1-p+pab+(1-p)cd\},\label{program}\\
+ &\quad p g(a)+(1-p)g(c)\le e,\qquad
+ p g(b)+(1-p)g(d)\le e.\nonumber
+\end{align}
+The variables $a,c$ are the mean coordinates of an opening distribution on two blocks of relative sizes $p,1-p$. The means at the end of the reveal strategy will be $-b,-d$. The first block also specifies a set of potential survivors, with all signs in that block fixed at $-1$.
+
+\begin{theorem}\label{asym}
+Uniformly for integers $1\le k\le 2^n$, with $h=(\log_2 k)/n$,
+\[
+ nF(h)-O(\sqrt{n\log n})\ \le\ \B\ \le\ nF(h)+O(n^{3/5}).
+\]
+For $h$ bounded away from $1$, the upper error is $O(\sqrt n)$. In particular if $(\log_2 k)/n\to h_0$, then $\B/n\to F(h_0)$.
+\end{theorem}
+\noindent The function $F$ is continuous. Compactness gives upper semicontinuity. Scaling $a,b,c,d$ toward zero makes the constraints strict when $e>0$, giving lower semicontinuity there. At $e=0$ use $F\ge1/2=F(1)$. Also $F(0)=1$ by taking $p=a=b=1$.
+
+\begin{lemma}\label{rms}
+For any random variables $X,Y,Z\in[0,1]$ on the same probability space satisfying $\E g(X),\E g(Y)\le e$,
+\[
+ \min\{\E XZ,\ 1-\E Z+\E XY\}\le 2F(h)-1 .
+\]
+\end{lemma}
+\begin{proof}
+Replace $Z$ by a bit with conditional probability $Z$ of equaling one given the original triple. The displayed moments do not change. Let $p$ be the probability of one. Let $a,b$ be the conditional root mean squares of $X,Y$ on that event, and $c,d$ those on its complement. Ignore zero-mass blocks. Cauchy--Schwarz bounds the two expressions by the entries in \eqref{program}. Jensen's inequality gives feasibility because $s\mapsto g(\sqrt s)$ is convex, as seen from
+\[
+ g(x)=\frac1{\ln 2}\sum_{j\ge1}\frac{x^{2j}}{2j(2j-1)}.
+\]
+The series follows by integrating $g'(x)=\operatorname{arctanh}(x)/\ln2$ and taking endpoint limits.
+\end{proof}
+
+\newpage
+\sect{The Arsonist's upper bound}
+Let $x$ be the coordinate mean of a uniform vertex in the opening menu. Flip coordinates to arrange $x_i\ge0$. Entropy subadditivity gives $\HH(x)\ge h$, because the joint entropy is $\log_2 k$. Define
+\[
+ \tau=\max\left\{\tfrac12(1+\av{xy}): y\in[0,1]^n,\ \HH(y)\ge h\right\}.
+\]
+For any $k$ distinct vertices, their mean $v$ satisfies $\HH(|v|)\ge h$ by the same argument. Thus their average $D(x,\cdot)$ is $D(x,v)\le\tau$. Fix a maximizer $y$. By Lemma~\ref{rms} applied on a uniform coordinate with $X=x_i,Y=y_i,Z=1$, we have $\tau\le F(h)$, since $\av{xy}\le\av x$.
+
+\lead{Opening ignitions.}
+Write $M=\lceil n^{2/3}\rceil$ and $\eta=1/(2\sqrt M)$. There exist $M$ vertices of the first menu, allowing repetitions, whose mean $\hat x$ satisfies $\av{|\hat x-x|}\le1/\sqrt M$. Indeed, independent sampling has expected absolute error at most $1/\sqrt M$ per coordinate by the variance bound. Fix such a list. Attempt one list entry each round for the first $M$ rounds. An entry already burned can be replaced by any legal choice, since propagation from the burned entry already provides the requisite coverage. Persistence makes every unburned entry available.
+
+By the spread in any round $t>M$, all $v$ with $nD(x,v)+n\eta\le t-M$ have burned. In fact the distance to the closest entry is at most the average distance $nD(\hat x,v)$. Consequently, by the reveal in round
+\[
+ R=M+\lceil n(\tau+\eta)\rceil
+\]
+all remaining vertices are eligible. Otherwise at least $k$ survivors would each have $D(x,v)>\tau$, contradicting the bound on the average. In the intervening rounds any legal moves suffice.
+
+\lead{Covering the last vertices.}
+Let $S=\{v:D(x,v)>F(h)\}$. If $S$ is nonempty, there exists a vector $w\in[-1,1]^n$ such that
+\begin{equation}
+ D(w,v)\le F(h)-\tau\qquad(v\in S). \label{last}
+\end{equation}
+To see this, take any probability law on $S$ with mean $u$ and write $z=|u|$. Then $(1+\av{xz})/2\ge D(x,u)>F(h)$. By Lemma~\ref{rms} with $Z=z_i$ and the same $X,Y$ as before,
+\[
+ \tau+(1-\av z)/2\le F(h).
+\]
+Choosing a vertex with coordinate signs matching $u$ gives expected normalized distance $(1-\av z)/2$. The finite minimax theorem, with rows all cube vertices, columns $S$ and payoff normalized distance, gives a mixed row strategy with worst expected distance at most $F(h)-\tau$. Its mean is the required $w$.
+
+Round each coordinate of $w$ to the nearest mean of $M$ signs, incurring error at most $1/M$. The columns of signs form $M$ planned vertices, one per row. Starting at round $R$, attempt these vertices in sequence, replacing burned entries as before. By \eqref{last} every vertex of $S$ is within $n(F(h)-\tau+1/(2M))$ steps of some entry. If $S$ is empty skip this list. Vertices outside $S$ are already covered by the opening list by round $M+\lceil n(F(h)+\eta)\rceil$. Together these deadlines are at most $nF(h)+O(n^{2/3})$. Section 7 sharpens this preliminary bound.
+\hfill$\square$
+
+\newpage
+\sect{The Saboteur's lower bound}
+The key is to vary the distribution of revealed vertices continuously between two endpoint distributions. The expected distances between rounds then follow from four inequalities at the endpoints. This allows fresh menus to be chosen adaptively even when the Arsonist saves old vertices.
+
+\lead{Two blocks and a margin.}
+Use a maximizer in \eqref{program}. For this section $\av{\cdot}$ averages two entries with weights $p,1-p$, and $D,\HH$ use that average. Define
+\[
+ x=(a,c),\qquad y=(b,d),\qquad z=(1,0),\qquad \tau=D(x,-y).
+\]
+Then $F(h)=\min\{D(x,-z),\,\tau+(1-p)/2\}$. Set $\delta=16\sqrt{\ln(n)/n}$ and take $n$ sufficiently large. From the series in Lemma~\ref{rms}, $g(v)\ge v^2/(2\ln 2)$, so $F(h)\le(1+\sqrt{2e\ln 2})/2$. If $e\le\delta^2$, the desired result follows just by volume. By round $\lfloor n(1/2-\delta)\rfloor$, at most $n$ balls with radius at most $n(1/2-\delta)$ have burned. Each contains at most $2^n\exp(-2n\delta^2)$ vertices by the binomial tail bound, so these cannot cover $Q_n$.
+
+Otherwise put $q=1-\delta/\sqrt e$, $x'=qx$, $y'=qy$, $\tau'=D(x',-y')$. By the series, $g(qv)\le q^2g(v)$. Hence both endpoint entropies are at least $h+(1-q^2)e\ge h+\delta^2$. Further,
+\[
+ T'=\min\{D(x',-z),\,\tau'+(1-p)/2\}\ \ge\ F(h)-O(\delta).
+\]
+Indeed $\av{x^2},\av{y^2}\le2e\ln2$, so each scaling changes its vector by $O(\delta)$ in weighted mean absolute value. This controls the change in each distance uniformly.
+
+\lead{The reveal schedule.}
+For $0\le s\le1$ let $u_s=(1-s)x'-s y'$. By concavity $\HH(u_s)\ge h+\delta^2$. Put $L=\lfloor n(\tau'-\delta)\rfloor$. In round $j+1$, $0\le j\le L$, we aim to reveal vertices with block means close to $u_{j/L}$. For all $s,t\in[0,1]$,
+\begin{equation}
+ D(u_s,u_t)\ \ge\ (t-s)L/n+\delta/2. \label{sep}
+\end{equation}
+Indeed the difference of the two sides is affine in each argument separately, so it suffices to check the four corners of the square. On the diagonal the distances are at least $(1-q^2)/2\ge\delta/2$. At $(0,1)$ the distance is $\tau'\ge L/n+\delta$, and at $(1,0)$ the inequality is immediate.
+
+\lead{Realizing the means.}
+Use blocks of sizes $\lfloor pn\rfloor$ and $n-\lfloor pn\rfloor$. For each $s=j/L$, take the class $\mathcal C_s$ of all vertices with the number of positive signs in each block of size $N$ rounded to the nearest integer to $N(1+u_{s,i})/2$, where $i$ is the block index. Empty blocks require no signs. We need two uniform estimates for these classes.
+\begin{enumerate}
+\item Each class contains at least $2nk$ vertices for sufficiently large $n$.
+\item Against any fixed vertex $v$ from $\mathcal C_s$, a uniform vertex $V$ of $\mathcal C_t$ lies at distance at least $nD(u_s,u_t)-n\delta/4$ except with probability less than $1/(2n)$.
+\end{enumerate}
+
+\newpage
+\lead{Class size.}
+For the binary entropy $H_2$ and an integer $0\le r\le N$,
+\[
+ \binom Nr\ge (N+1)^{-1}2^{N H_2(r/N)}.
+\]
+Indeed the term at $r$ is a mode of the binomial law with parameter $r/N$. Rounding the positive count changes $N H_2$ by at most $\log_2(N+1)+2$. To see this, the maximal change over an interval of length $1/N$ occurs at an endpoint by concavity and symmetry, and $NH_2(1/N)\le \log_2 N+1/\ln 2$ for $N\ge2$. The bound is direct for $N=1$. Changing the block sizes from their real values costs at most two further bits. Multiplication of the two binomial bounds gives
+\[
+ \log_2|\mathcal C_s|\ge n(h+\delta^2)-4\log_2(n+1)-6\ \ge\ \log_2(2nk).
+\]
+
+\lead{Distances.}
+For a fixed $v\in\mathcal C_s$, the expected distance to a uniform member of $\mathcal C_t$ is $nD(u_s,u_t)+O(1)$, since rounding changes each block sum of signs by at most one and the block sizes by at most one. Expose the signs of $V$ successively, sampling without replacement in each block. Conditional completions for opposite values of the next sign can be coupled by swapping that sign with a uniformly chosen opposite sign later in the same block. The distance changes by at most two. Hence the conditional expectation martingale has increments of absolute value at most two. The Azuma--Hoeffding inequality bounds a downward deviation of $r$ by $\exp(-r^2/(8n))$. For large $n$ we may use $r=n\delta/5$, giving a bound of $n^{-256/200}<1/(2n)$.
+
+\lead{Legality against every reply.}
+At index $j$ consider a previous ignition at index $i<j$ using a vertex revealed at index $l\le i$. With $s=l/L$, $t=j/L$, inequality \eqref{sep} and the second estimate show that fewer than a $1/(2n)$ fraction of the class are within distance $j-i$ of this ignition, since the typical lower bound is $j-l+n\delta/4$. There are at most $n$ such ignitions. More than half the class is unburned and at most $jk$ vertices have been revealed. Since $j\le L\le n-1$, at least $k$ fresh choices remain. This induction constructs the menus without knowing future moves. After index $L$ make any legal reveals.
+
+\lead{A surviving vertex.}
+Fix a resulting play. Take a random target with all signs negative in the first block and independent fair signs in the second. Against an ignition from class $\mathcal C_s$ its expected distance is $nD(u_s,-z)+O(1)$. By affinity in $s$,
+\[
+ D(u_s,-z)+sL/n\ \ge\ T'-\delta-1/n ,
+\]
+since this holds at $s=0$ and at $s=1$, where $D(-y',-z)\ge(1-p)/2$. An ignition at index $i$ from this class has $i\ge sL$. For any ignition after index $L$, the expected distance is at least $n(1-p)/2-O(1)$, which gives the same lower bound on distance plus index.
+
+By a binomial tail bound and a union bound over the at most $n$ ignitions of indices $0,\ldots,n-1$, some target has all these distances at least their means minus $n\delta$. Its arrival time in zero-based indices is at least $nT'-2n\delta-O(1)$. Later sources cannot change this conclusion. Thus play lasts at least $nF(h)-O(\sqrt{n\log n})$ rounds, as required. \hfill$\square$
+
+\newpage
+\sect{Evaluating the formula for large capacities}
+In part of the range the optimization reduces to a scalar equation. This also provides a way to check the leading constant without a numerical optimizer.
+
+\begin{corollary}\label{high}
+Let $P(t)=1+t-t^2$. For $0\le t\le5/6$ set $h=1-g(t)/P(t)$. Then
+\[
+ F(h)=\frac12\left(1+\frac{t}{P(t)}\right).
+\]
+This applies in particular to every $h\in[1/2,1]$.
+\end{corollary}
+\begin{proof}
+The ratio $g(t)/P(t)$ is strictly increasing on $(0,1)$ since $tg'(t)>g(t)$ and $P(t)-tP'(t)=1+t^2$. At $t=5/6$ the ratio exceeds $1/2$ (equivalently $11^{66}>2^{41}6^{72}$, by clearing logarithms). The endpoint $t=0$ was covered in Section 3. For $t>0$ take $p=1/P(t)$, $a=b=t$, $c=d=0$. Both constraints bind and both entries of the minimum equal $t/P(t)$.
+
+For the upper bound we give a supporting inequality. Put
+\[
+ G=g'(t),\quad r=\frac{g(t)}G,\quad
+ R=\frac{1-t^2+2tr}{t-r},\qquad
+ \alpha=\frac{R+t}G,\qquad \beta=\frac tG .
+\]
+All are positive since $0<r<t$. For $a,b\in[0,1]$ we claim
+\begin{equation}
+ Ra+ab\le1+\alpha g(a)+\beta g(b). \label{tangent}
+\end{equation}
+Convexity in the squared variable gives $g(a)\ge g(t)+G(a^2-t^2)/(2t)$, and similarly for $b$. Use $a\le t+(a^2-t^2)/(2t)$ and $ab\le(a^2+b^2)/2$. The constant terms match because $Rt+t^2-(\alpha+\beta)g(t)=1$.
+
+We also have
+\begin{equation}
+ cd\le\alpha g(c)+\beta g(d)\qquad(0\le c,d\le1). \label{second}
+\end{equation}
+By $g(v)\ge v^2/(2\ln2)$ and the arithmetic-geometric mean inequality, it suffices to show $\alpha\beta\ge(\ln2)^2$. Write $u=\operatorname{arctanh}t$, $J=-\tfrac12\ln(1-t^2)$. Substituting $G=u/\ln2$, $r=t-J/u$ and $R+t=(1+tr)/(t-r)$, the desired condition becomes
+\[
+ (u/t+t/u)J\le1+t^2.
+\]
+Now $1\le u/t\le(3/5)\ln 11<3/2$ by the positive series for $u/t$. If $t^2\le1/2$ then $J\le(\ln2)/2<2/5$, so the left side is below one. Otherwise $J\le\frac12\ln(36/11)<3/5$, so the left side is below $3/2\le1+t^2$.
+
+For any feasible parameters, multiply \eqref{tangent} by $p$ and \eqref{second} by $1-p$, then add $1-p$ to both sides. This yields
+\[
+ Rpa+1-p+pab+(1-p)cd\le 1+(\alpha+\beta)e .
+\]
+Dividing by $R+1$ bounds the minimum in \eqref{program} by a weighted average. Equality is attained by the stated parameters, proving the result.
+\end{proof}
+
+\newpage
+\sect{Sharpening the upper error}
+We finish Theorem~\ref{asym} by refining the opening sample. The idea is to measure how much entropy is lost by sampling. This avoids paying for the mean absolute error in every coordinate.
+
+\lead{Entropy of a short list.}
+Sample $M$ independent vertices from the first reveal, with replacement, and let $\hat x$ be their empirical mean. In one coordinate write $b$ for the true probability of a positive sign and $a$ for the sample proportion. For $0<b<1$,
+\[
+ H_2(b)-\E H_2(a)
+ =\E\left[a\log_2\frac ab+(1-a)\log_2\frac{1-a}{1-b}\right]
+ \le\frac{\E(a-b)^2}{b(1-b)\ln 2}=\frac{1}{M\ln 2}.
+\]
+The equality uses $\E a=b$ and the inequality uses $\ln v\le v-1$. Deterministic coordinates lose no entropy. By averaging, some list has $\HH(\hat x)\ge h'=\max(0,h-1/(M\ln2))$.
+
+Use this list as the opening plan in Section 4, taking the reference vector itself to be $\hat x$, flipping signs as necessary. Both it and the mean of any $k$ distinct vertices have entropy at least $h'$. The argument now uses $h'$ throughout and $\eta=0$ because the reference vector is exact. In the final covering step round the mixed strategy to $M$ vertices as before. This gives
+\begin{equation}
+ \B\le nF(h')+O(M+n/M+1). \label{emp}
+\end{equation}
+
+\lead{When $e=1-h\ge n^{-2/5}$.}
+Write $e'=1-h'$. Take optimal parameters for $F(h')$ and scale $a,b,c,d$ by $q=\sqrt{e/e'}$. The result is feasible for $F(h)$ by $g(qv)\le q^2g(v)$. The loss in $pa$ is at most $(1-q)\sqrt{2e'\ln2}$ by the quadratic lower bound on $g$. The loss in $1-p+pab+(1-p)cd$ is at most $(1-q^2)2e'\ln2$ by Cauchy--Schwarz. Hence $F(h')-F(h)=O(1/(M\sqrt e))$. Taking $M=\lceil\sqrt n\, e^{-1/4}\rceil$ in \eqref{emp} bounds the error by $O(\sqrt n\, e^{-1/4})$, at most $O(n^{3/5})$.
+
+\lead{When $0\le e<n^{-2/5}$.}
+Use the diameter argument of \cite[Theorems 9--10]{B}. Let $g(r)=e$ with $r\in[0,1]$, put $\rho=(1-r)/2$ and $d=\lceil n\rho\rceil-1$. For large $n$, $0\le d<n/2$. We have
+\[
+ \sum_{j=0}^d\binom nj\le 2^{nH_2(d/n)} < 2^{nH_2(\rho)}=k.
+\]
+The first inequality follows by weighting the binomial sum with success probability $d/n$ and bounding each weight from below by the weight at $d$ (the case $d=0$ is immediate). By Kleitman's diameter theorem \cite{K}, two opening vertices have distance $D_0>2d$. Attempt them in rounds one and two. Every vertex is within $n-D_0+\lfloor D_0/2\rfloor$ of one of them, by separating the coordinates where they agree from those where they differ. Thus $\B\le n(1+r)/2+O(1)$.
+
+In \eqref{program}, taking $p=1/P(r)$, $a=b=r$, $c=d=0$ gives $2F(h)-1\ge r/P(r)$. Since $r-r/P(r)\le r^2\le 2e\ln2$, the error is $O(ne+1)=O(n^{3/5})$. This completes the upper bound. \hfill$\square$
+
+\newpage
+\sect{A reproducible example and scope}
+Suppose $k=\lfloor 2^{n/2}\rfloor$. Theorem~\ref{asym} and Corollary~\ref{high} give a limit determined by the unique root of $2g(t)=1+t-t^2$ in $(0,5/6)$. The following are strict rational enclosures:
+\begin{align*}
+ 0.82512750715789758039 &< t <0.82512750715789758040,\\
+ 0.86054059282991929 &< F(1/2) <0.86054059282991930.
+\end{align*}
+To check the signs at the two endpoints, multiply the root equation by $\ln 2$. For each logarithm first remove a power of two so that its argument $v$ lies in $[1,2]$. Put $z=(v-1)/(v+1)$. Integrating the geometric series gives
+\[
+ 0\le\ln v-2\sum_{j=0}^{31}\frac{z^{2j+1}}{2j+1}
+ \le\frac{2z^{65}}{65(1-z^2)}.
+\]
+Use the same bounds for $\ln 2$. The second enclosure follows by monotonicity of $t/P(t)$, whose derivative is $(1+t^2)/P(t)^2$.
+
+\lead{Comparison with earlier bounds.}
+At this rate, Corollary 4 of \cite{B} gives a lower bound with leading coefficient $1/2$, and Theorem 10 gives an upper coefficient $1-\rho\approx0.88997$, where $H_2(\rho)=1/2$ and $0<\rho<1/2$. Indeed a binomial sum through rank $\lfloor\rho n\rfloor$ is between the last term and $n+1$ times that term, so its base-two logarithm is $nH_2(\rho)+o(n)$. The two strategies in this note close that leading-order gap.
+
+\lead{Certified leading coefficients.}
+The table gives the duration divided by $n$ in the limit where $k=2^{hn+o(n)}$. For each row the interval width is $10^{-17}$. These enclosures apply only to the limiting coefficient.
+\begin{center}
+\begin{tabular}{ccc}
+\toprule
+$h$ & Strict lower bound on $F(h)$ & Strict upper bound on $F(h)$\\\midrule
+$1/4$ & 0.94169361695819927 & 0.94169361695819928\\
+$1/2$ & 0.86054059282991929 & 0.86054059282991930\\
+$3/4$ & 0.75511711046882897 & 0.75511711046882898\\
+$9/10$ & 0.66462401821150907 & 0.66462401821150908\\\bottomrule
+\end{tabular}
+\end{center}
+The first row lies outside the regime proved in Corollary~\ref{high}. The following independent method works directly with \eqref{program}. It also checks the half-rate calculation a second way.
+
+\lead{Lower certificates.}
+For each row the script supplies rational values $p,A,B,C,D$ and three positive multipliers $R,\alpha,\beta$. These were located by numerical optimization and refinement, then truncated. Only the inequalities checked by rational arithmetic are used in the certificate. Keep $p$ and multiply $A,B,C,D$ by $1-10^{-22}$ for the feasible point. Verify both constraints of \eqref{program} using upper bounds on $g$ and evaluate its minimum exactly. The resulting lower bound for $F(h)$ lies strictly above the left endpoint.
+
+\newpage
+\lead{Upper certificates.}
+For nonnegative $R$ and positive $\alpha,\beta$, look for upper bounds $U_1,U_0$ on
+\[
+ Ra+ab-\alpha g(a)-\beta g(b),\qquad
+ 1+cd-\alpha g(c)-\beta g(d),
+\]
+respectively, throughout the unit square in each pair of variables. Weighting by $p$ and $1-p$ and using the two entropy constraints gives
+\[
+ 2F(h)-1\le \frac{\max(U_1,U_0)+(\alpha+\beta)(1-h)}{1+R}.
+\]
+Indeed the minimum in \eqref{program} is bounded by the weighted average of its two entries with weights $R/(1+R)$ and $1/(1+R)$.
+
+To evaluate $U_1$ use $a\le(A+a^2/A)/2$ and $ab\le((B/A)a^2+(A/B)b^2)/2$. For $U_0$ use $cd\le(\lambda c^2+d^2/\lambda)/2$ with $\lambda=D/C$ when $C>0$, and $\lambda=2$ otherwise. It remains to bound univariate terms $K v^2-Mg(v)$ with $M>0$. For the corresponding point $x$ among $A,B,C,D$, let $s$ be the derivative of $g(\sqrt{u})$ at $u=x^2$. Convexity gives
+\[
+ K v^2-Mg(v)\le M(s x^2-g(x))+\max(0,K-Ms),\qquad 0\le v\le1.
+\]
+Compute $s=\ln((1+x)/(1-x))/(4x\ln 2)$ for $x>0$ and $s=1/(2\ln2)$ at zero. The script uses the upper enclosure of $s$ in the first term and its lower enclosure in the maximum. Thus the resulting upper bounds hold for the whole domain, regardless of how the witnesses were found.
+
+\lead{Verification and limitations.}
+Run \texttt{python3 verify.py} with Python 3.10 or later. The script uses only the standard library. It checks 68,207,808 reply histories, tests the antichains for $6\le m\le40$ and certifies the displayed intervals with rational arithmetic. The general proofs are mathematical arguments, and the program does not formalize them. Theorem~\ref{exact} gives a sufficient range. This note does not determine the exact duration for every finite $(n,k)$ or independently verify the sharper large-dimension thresholds reported in \cite{F}.
+
+\begin{thebibliography}{9}\small
+\bibitem{B} A. Bonato, T. G. Marbach, J. Marcoux and T. Mishura,
+\href{https://doi.org/10.1016/j.disc.2026.115198}{Between burning and cooling: liminal burning on graphs},
+\emph{Discrete Mathematics} \textbf{349} (2026), 115198.
+\href{https://arxiv.org/abs/2505.10727}{Preprint, arXiv:2505.10727}. See Sections 1, 2 and 6.
+\bibitem{A} S. Ambrose, E. Angelone, J. Chen, D. Ma, A. Ortiz San Miguel, W. Watanabe, S. Whitcomb and S. Wu,
+\href{https://arxiv.org/abs/2509.20572v2}{Burning games on strong path products}, arXiv:2509.20572v2 (2025), p.~2.
+\bibitem{O} The Omega Institute, \emph{trureturing}, online proof notes, accessed 16 December 2026.
+\href{https://the-omega-institute.github.io/trureturing-mdbook/Blueprint/D5/S3/Combinatorics/Graph/Hypercube/LiminalBurningUpper.html}{Uniform upper bound},
+\href{https://the-omega-institute.github.io/trureturing-mdbook/Blueprint/D5/S3/Combinatorics/Graph/Hypercube/LiminalBurningFixedCapacity.html}{fixed capacities},
+\href{https://the-omega-institute.github.io/trureturing-mdbook/Blueprint/D5/S3/Combinatorics/Graph/Hypercube/PrescribedRankAntichain.html}{prescribed ranks} and
+\href{https://the-omega-institute.github.io/trureturing-mdbook/Blueprint/D5/S3/Combinatorics/Graph/Hypercube/LiminalBurningSmallCubes.html}{small cubes}.
+\bibitem{F} FlareZ123/sniper, \href{https://github.com/FlareZ123/sniper/tree/main/problems/liminal-hypercube-conjecture}{Fixed-$k$ hypercube liminal burning conjecture}, online research notes, accessed 16 December 2026. See the \href{https://github.com/FlareZ123/sniper/blob/main/problems/liminal-hypercube-conjecture/im-results/adaptive-layer-agent39.md}{adaptive strategy} and \href{https://github.com/FlareZ123/sniper/blob/main/problems/liminal-hypercube-conjecture/im-results/multistage-threshold-agent5.md}{dimension-35 threshold}.
+\bibitem{J} budnitzjacob-design, \href{https://github.com/budnitzjacob-design/portfolio/commit/c034660e3f5a70d19aeb22e8920d1ca5efe32d5f}{Persistent liminal burning near twice the reveal capacity}, public proof archive, record c034660, accessed 16 December 2026.
+\bibitem{K} D. J. Kleitman, On a combinatorial conjecture of Erd\H{o}s, \emph{J. Combinatorial Theory} \textbf{1} (1966), 209--214.
+\end{thebibliography}
+\noindent{\footnotesize\color{ink}Prepared with OpenAI Codex. Research draft for independent review. No peer review or priority certification is implied.}
+\end{document}

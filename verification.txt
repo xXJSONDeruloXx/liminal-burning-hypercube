@@ -1,0 +1,46 @@
+F(1/4) certified in (0.94169361695819927, 0.94169361695819928)
+F(1/2) certified in (0.86054059282991929, 0.86054059282991930)
+F(3/4) certified in (0.75511711046882897, 0.75511711046882898)
+F(9/10) certified in (0.66462401821150907, 0.66462401821150908)
+Antichains verified for ground-set sizes 6 through 40.
+n=7: 466 upper-bound histories after symmetry, 28 with two survivors
+  k=2: 16 reply histories checked, time = 6
+  k=3: 99 reply histories checked, time = 6
+  k=4: 352 reply histories checked, time = 6
+  k=5: 925 reply histories checked, time = 6
+  k=6: 2016 reply histories checked, time = 6
+  k=7: 3871 reply histories checked, time = 6
+  k=8: 6784 reply histories checked, time = 6
+n=8: 1170 upper-bound histories after symmetry, 64 with two survivors
+  k=2: 32 reply histories checked, time = 7
+  k=3: 297 reply histories checked, time = 7
+  k=4: 1408 reply histories checked, time = 7
+  k=5: 4625 reply histories checked, time = 7
+  k=6: 12096 reply histories checked, time = 7
+  k=7: 27097 reply histories checked, time = 7
+  k=8: 54272 reply histories checked, time = 7
+  k=9: 99873 reply histories checked, time = 7
+n=9: 2479 upper-bound histories after symmetry, 120 with two survivors
+  k=2: 64 reply histories checked, time = 8
+  k=3: 891 reply histories checked, time = 8
+  k=4: 5632 reply histories checked, time = 8
+  k=5: 23125 reply histories checked, time = 8
+  k=6: 72576 reply histories checked, time = 8
+  k=7: 189679 reply histories checked, time = 8
+  k=8: 434176 reply histories checked, time = 8
+  k=9: 898857 reply histories checked, time = 8
+  k=10: 1720000 reply histories checked, time = 8
+n=10: 4701 upper-bound histories after symmetry, 200 with two survivors
+  k=2: 128 reply histories checked, time = 9
+  k=3: 2673 reply histories checked, time = 9
+  k=4: 22528 reply histories checked, time = 9
+  k=5: 115625 reply histories checked, time = 9
+  k=6: 435456 reply histories checked, time = 9
+  k=7: 1327753 reply histories checked, time = 9
+  k=8: 3473408 reply histories checked, time = 9
+  k=9: 8089713 reply histories checked, time = 9
+  k=10: 17200000 reply histories checked, time = 9
+  k=11: 33981761 reply histories checked, time = 9
+68,207,808 lower-strategy histories checked.
+0.86054059282991929 < F(1/2) < 0.86054059282991930
+All checks passed.
